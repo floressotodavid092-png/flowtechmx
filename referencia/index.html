@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flowtech.mx</title>
+<meta name="claude:search" content="Página web de una agencia de agentes de inteligencia artificial para WhatsApp. Muestra animaciones de un chat que agenda una cita, un recorrido de tres pantallas, un chat de demostración para probar, monitoreo de precios, servicios y dudas. Negro y cian, con botón de sol y luna para cambiar de tema. Landing page animada con Lottie.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rethink+Sans:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="css/estilos.css">
+<script>try{const t=localStorage.getItem('tema');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+
+<header class="barra">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M17 2C8.700 2 2 8.200 2 15.800c0 4.300 2.200 8.200 5.600 10.700L6.500 32l6.300-2.900c1.300.300 2.800.500 4.200.500 8.300 0 15-6.200 15-13.800S25.300 2 17 2Z" fill="#2fcbe4"/><path d="M9.500 18.500c3-5 5-5 7.500-2.500s4.500 2.500 7.500-2.500" fill="none" stroke="#0b0d0e" stroke-width="3" stroke-linecap="round"/></svg>Flowtech.mx</a>
+  <nav aria-label="Principal"><a href="#como">Cómo funciona</a><a href="#prueba">Pruébalo</a><a href="#servicios">Servicios</a><a href="#dudas">Dudas</a></nav>
+  <button id="tema" type="button" aria-label="Cambiar entre modo claro y oscuro">
+    <svg class="sol" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M19.100 4.900l-1.800 1.800M6.700 17.300l-1.800 1.800"/></svg>
+    <svg class="luna" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500Z"/></svg>
+  </button>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div>
+    <h1>Tu negocio contesta, aunque tú estés ocupado</h1>
+    <p class="grande">Ponemos un agente de inteligencia artificial en tu WhatsApp. Responde dudas, da precios y agenda citas mientras tú atiendes.</p>
+    <p class="botones"><a class="boton" data-whatsapp href="#prueba">Probar el agente</a><a class="boton linea" href="#contacto">Pedir cotización</a></p>
+  </div>
+  <div class="capas heroe" role="img" aria-label="Un robot flota junto a un celular donde el agente agenda una cita"><div class="lottie" data-lottie="agente"></div><div class="lottie robot" data-lottie="robot"></div></div>
+</section>
+
+<section class="franja" id="como">
+  <div class="ancho">
+    <h2>Del anuncio a la cita en tres pasos</h2>
+    <div class="recorrido" role="group" aria-label="Cómo funciona">
+      <div class="pistas" id="pistas" tabindex="0">
+        <article><div class="lottie" data-lottie="anuncio" role="img" aria-label="Alguien toca el botón Enviar mensaje de un anuncio"></div><div><h3>Ven tu anuncio</h3><p>Tu cliente lo encuentra en Facebook o Instagram y con un toque abre tu WhatsApp.</p></div></article>
+        <article><div class="capas" role="img" aria-label="Un robot contesta varios mensajes"><div class="lottie" data-lottie="chat"></div><div class="lottie habla" data-lottie="habla"></div></div><div><h3>El agente responde</h3><p>Entiende lo que le escriben, contesta con la información de tu negocio y ofrece un horario.</p></div></article>
+        <article><div class="lottie" data-lottie="cita" role="img" aria-label="Una cita aparece marcada en la agenda"></div><div><h3>Tú recibes la cita</h3><p>Queda en tu agenda con nombre, servicio y hora. Tú solo llegas a atender.</p></div></article>
+      </div>
+      <div class="mandos">
+        <button type="button" id="saltar" class="texto">Saltar</button>
+        <div class="puntos" id="puntos"></div>
+        <button type="button" id="siguiente" class="boton">Siguiente</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ancho prueba" id="prueba">
+  <div>
+    <h2>Pregúntale como si fueras tu cliente</h2>
+    <p class="grande">Elige un negocio y toca una pregunta.</p>
+    <div class="opciones" id="negocios"></div>
+    <p class="nota">Es una simulación con precios y horarios de ejemplo.</p>
+  </div>
+  <div class="chat">
+    <div class="chat-cabeza"><span id="avatar" aria-hidden="true"></span><strong id="cuenta"></strong></div>
+    <div class="mensajes" id="mensajes" aria-live="polite"></div>
+    <div class="opciones" id="preguntas"></div>
+  </div>
+</section>
+
+<section class="cian" id="monitoreo">
+  <div class="ancho dos">
+    <div class="lottie" data-lottie="aviso" role="img" aria-label="El precio de la competencia baja de 499 a 429 pesos y llega un aviso"></div>
+    <div>
+      <h2>Entérate cuando tu competencia baja el precio</h2>
+      <p class="grande">Tú eliges los productos. Nosotros vigilamos sus publicaciones en Mercado Libre y te avisamos por Telegram.</p>
+      <p class="botones"><a class="boton negro" href="#contacto">Quiero monitoreo</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="ancho" id="servicios">
+  <h2>Lo que hacemos por tu negocio</h2>
+  <div class="mosaico">
+    <article class="principal"><h3>Agente de IA para WhatsApp</h3><p>Lo configuramos con tus precios, horarios y forma de atender.</p><ul><li>Contesta preguntas frecuentes</li><li>Agenda citas</li><li>Ayuda a facturar</li><li>Recomienda otros productos</li><li>Se conecta con tus anuncios de Meta</li></ul></article>
+    <article><h3>Automatizaciones</h3><p>Conectamos tus herramientas para que las tareas repetidas se hagan solas.</p></article>
+    <article><h3>Páginas web</h3><p>Un sitio claro, listo para celular y con botón directo a tu WhatsApp.</p></article>
+    <article><h3>Cámaras de videovigilancia</h3><p>Las instalamos para que veas tu local desde el celular.</p></article>
+    <article><h3>Computadoras y respaldos</h3><p>Mantenimiento, más RAM, cambio a SSD y tu información a salvo.</p></article>
+  </div>
+</section>
+
+<section class="franja">
+  <div class="ancho dos arriba">
+    <div><h2>Empezamos chico y lo ves funcionar pronto</h2><p class="grande">Pagas un anticipo para arrancar y el resto cuando tu proyecto está terminado.</p></div>
+    <ol class="etapas"><li><h3>Platicamos</h3><p>Nos cuentas cómo atiendes hoy y qué te quita más tiempo.</p></li><li><h3>Te cotizamos</h3><p>Recibes el costo por servicio y el tiempo aproximado.</p></li><li><h3>Pruebas una primera versión</h3><p>Le escribes tú mismo y nos dices qué cambiar.</p></li><li><h3>Lo encendemos y lo mejoramos</h3><p>Ajustamos con lo que preguntan tus clientes reales.</p></li></ol>
+  </div>
+</section>
+
+<section class="ancho dos arriba" id="dudas">
+  <h2>Dudas comunes</h2>
+  <div>
+    <details open><summary>¿Es un chatbot de menú con opciones?</summary><p>No. Tu cliente escribe como le escribiría a una persona y el agente entiende lo que necesita.</p></details>
+    <details><summary>¿Qué pasa si no sabe la respuesta?</summary><p>Lo configuramos para que te pase la conversación y contestes tú.</p></details>
+    <details><summary>¿Cuánto cuesta?</summary><p>Depende de lo que quieras automatizar. Primero platicamos y luego te mandamos la cotización.</p></details>
+    <details><summary>¿En qué zona dan servicio?</summary><p>Los agentes y las páginas web los hacemos a distancia. Instalaciones y soporte, en Ecatepec y Gustavo A. Madero.</p></details>
+  </div>
+</section>
+
+<section class="cian cierre" id="contacto">
+  <div class="ancho"><h2>Cuéntanos qué quieres dejar de hacer a mano</h2><p class="botones"><a class="boton negro" data-whatsapp href="https://www.instagram.com/flowtech.mx">Escríbenos</a></p></div>
+</section>
+</main>
+
+<footer><div class="ancho"><strong>Flowtech.mx</strong><span>Agentes de IA para negocios</span><a href="https://www.instagram.com/flowtech.mx">@flowtech.mx</a></div></footer>
+
+<script src="js/lottie.min.js"></script>
+<script src="js/animaciones.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

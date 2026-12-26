@@ -1,3 +1,9 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+
 # Logs
 logs
 *.log
@@ -7,8 +13,6 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
 dist-ssr
 *.local
 
@@ -23,7 +27,3 @@ dist-ssr
 *.sln
 *.sw?
 
-# Variables de entorno
-.env
-.env.*
-!.env.example

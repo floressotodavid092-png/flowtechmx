@@ -1,0 +1,14 @@
+FLOWTECH WEB
+
+Abre index.html con doble clic. No necesita servidor.
+
+index.html          Textos y secciones
+css/estilos.css     Colores (al principio) y diseño
+js/app.js           Tu número de WhatsApp va en la primera línea de código
+animaciones/        Las 7 animaciones en formato Lottie JSON, por si las usas en otro proyecto
+js/animaciones.js   Las mismas 7, que son las que lee la página
+js/lottie.min.js    Reproductor lottie-web 5.12.2 (licencia MIT)
+
+Dos animaciones son de LottieFiles (https://lottiefiles.com/page/license):
+robot.json   Ai Robot Vector Art
+habla.json   Talking robot - chatbot, de Victor Winnhed, con colores cambiados
