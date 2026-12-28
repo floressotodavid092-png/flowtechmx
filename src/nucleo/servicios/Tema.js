@@ -1,3 +1,4 @@
+import { ErrorNoImplementado } from '../errores/ErrorNoImplementado.js';
 import { Publicador } from './Publicador.js';
 
 /** Modo claro u oscuro de la página. */
@@ -26,8 +27,8 @@ export class Tema {
   alternar() {
     this.#modo = this.#modo === Tema.OSCURO ? Tema.CLARO : Tema.OSCURO;
     this.#elegido = true;
-    this.#recordar();
     this.#publicador.avisar();
+    this.#recordar();
   }
 
   /**
@@ -51,11 +52,16 @@ export class Tema {
     return prefiereOscuro ? Tema.OSCURO : Tema.CLARO;
   }
 
+  static #relanzarSiEsDeProgramacion(error) {
+    if (error instanceof ErrorNoImplementado) throw error;
+  }
+
   #recordado() {
     try {
       const valor = this.#almacen.leer(Tema.#CLAVE);
       return valor === Tema.CLARO || valor === Tema.OSCURO ? valor : null;
-    } catch {
+    } catch (error) {
+      Tema.#relanzarSiEsDeProgramacion(error);
       return null; // Sin almacenamiento disponible se usa la preferencia del sistema.
     }
   }
@@ -63,7 +69,8 @@ export class Tema {
   #recordar() {
     try {
       this.#almacen.guardar(Tema.#CLAVE, this.#modo);
-    } catch {
+    } catch (error) {
+      Tema.#relanzarSiEsDeProgramacion(error);
       // El tema cambia aunque no se pueda recordar.
     }
   }

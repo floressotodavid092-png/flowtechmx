@@ -1,3 +1,5 @@
+import { ErrorNoImplementado } from '../errores/ErrorNoImplementado.js';
+
 /**
  * Contrato para guardar solicitudes de contacto.
  * @abstract
@@ -14,6 +16,6 @@ export class RepositorioSolicitudes {
    * @returns {Promise<void>}
    */
   async guardar(solicitud) {
-    throw new Error('Falta implementar guardar().');
+    throw new ErrorNoImplementado(this.constructor.name, 'guardar');
   }
 }

@@ -34,8 +34,7 @@ export class Conversacion {
   elegirNegocio(nombre) {
     const negocio = this.#negocios.find((n) => n.nombre === nombre);
     if (!negocio) throw new RangeError(`No existe el negocio ${nombre}.`);
-    clearTimeout(this.#temporizador);
-    this.#temporizador = null;
+    this.#cancelarRespuesta();
     this.#cambiar(this.#inicio(negocio));
   }
 
@@ -64,11 +63,27 @@ export class Conversacion {
     this.#agregar(new Mensaje(Mensaje.AGENTE, respuesta), false);
   }
 
+  /**
+   * Cancela la respuesta pendiente. Se puede llamar varias veces y la
+   * conversación se puede seguir usando después.
+   */
+  destruir() {
+    if (this.#temporizador === null) return;
+    this.#cancelarRespuesta();
+    const { negocio, mensajes } = this.#estado;
+    this.#cambiar(this.#crearEstado(negocio, [...mensajes], false));
+  }
+
   /** Suscribe a los cambios. Regresa la función para cancelar. */
   suscribir = (oyente) => this.#publicador.suscribir(oyente);
 
   /** `{ negocio, mensajes, escribiendo }` */
   instantanea = () => this.#estado;
+
+  #cancelarRespuesta() {
+    clearTimeout(this.#temporizador);
+    this.#temporizador = null;
+  }
 
   #buscar(indice) {
     const encontrada = this.#estado.negocio.preguntas[indice];

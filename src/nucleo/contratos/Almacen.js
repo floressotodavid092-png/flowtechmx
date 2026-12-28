@@ -1,3 +1,5 @@
+import { ErrorNoImplementado } from '../errores/ErrorNoImplementado.js';
+
 /**
  * Contrato para recordar valores simples. Cada plataforma lo implementa a su manera.
  * @abstract
@@ -12,7 +14,7 @@ export class Almacen {
    * @returns {string | null}
    */
   leer(clave) {
-    throw new Error('Falta implementar leer().');
+    throw new ErrorNoImplementado(this.constructor.name, 'leer');
   }
 
   /**
@@ -20,6 +22,6 @@ export class Almacen {
    * @param {string} valor
    */
   guardar(clave, valor) {
-    throw new Error('Falta implementar guardar().');
+    throw new ErrorNoImplementado(this.constructor.name, 'guardar');
   }
 }

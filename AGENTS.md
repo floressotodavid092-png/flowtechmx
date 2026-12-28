@@ -21,6 +21,7 @@ src/
     modelos/               Solicitud, Servicio, Negocio, Mensaje
     servicios/             Conversacion, Tema, Recorrido
     contratos/             RepositorioSolicitudes, Almacen
+    errores/               ErrorNoImplementado
   infraestructura/         Clases que hablan con el exterior
                            RepositorioSupabase, AlmacenNavegador, ReproductorLottie, Configuracion
   interfaz/                Componentes de React: solo pintan
@@ -32,11 +33,28 @@ referencia/                Diseño aprobado en HTML. Solo se consulta, no se edi
 ```
 
 ## Programación orientada a objetos
-- Toda la lógica y el estado del negocio viven en clases dentro de `nucleo` e `infraestructura`.
-- Campos privados con `#`. Se modifican solo por métodos.
-- Una responsabilidad por clase. Si necesitas "y" para describirla, divídela.
-- Las dependencias entran por el constructor. Ninguna clase crea a otra que hable con el exterior: eso solo pasa en `principal.js`.
-- Herencia solo para contratos, por ejemplo `RepositorioSupabase extends RepositorioSolicitudes`. En lo demás, composición.
+- La lógica con estado o reglas del negocio vive en clases dentro de `nucleo` e `infraestructura`.
+- Las dependencias entran por el constructor. Una clase puede crear sus propias partes internas. Lo que viene de fuera (navegador, red, librerías) siempre entra por el constructor.
+
+### Principios
+- **Abstracción:** cada clase muestra solo lo que quien la usa necesita y oculta cómo lo hace.
+- **Encapsulamiento:** campos `#privados`. Se leen con getters y se modifican solo por métodos. Lo que sale de la clase (listas, instantáneas) va congelado o copiado.
+- **Herencia:** solo para contratos, por ejemplo `RepositorioSupabase extends RepositorioSolicitudes`, y para clases de error que extienden `Error`.
+- **Polimorfismo:** las hijas de un contrato se usan igual; quien las recibe no pregunta cuál es.
+- **Relaciones:** composición si el objeto crea su parte y ella no vive sin él; agregación si la recibe y puede vivir aparte; asociación si solo la usa. En lo que no sea contrato o error, composición antes que herencia.
+- **Contratos:** clases base que no se pueden crear directamente y cuyos métodos lanzan error si la hija no los implementa.
+- **Miembros estáticos y constantes:** lo que es de la clase y no de cada objeto va como `static`, sin números ni textos sueltos repetidos.
+- **Cohesión:** una responsabilidad por clase. Si necesitas "y" para describirla, divídela.
+- **Bajo acoplamiento:** depende de contratos, no de implementaciones. `nucleo` no importa nada de `infraestructura` ni de `interfaz`.
+- **Excepciones:** los fallos propios del proyecto usan clases de error propias (`class ErrorDeEnvio extends Error`); `TypeError` y `RangeError` bastan para argumentos mal usados. No atrapes un error sin saber cuál es, y nunca escondas uno de programación.
+- **Liberación de recursos:** quien suscribe, programa un temporizador, observa o monta una animación debe poder cancelarlo o destruirlo, y hacerlo al desmontar.
+
+### Cuándo no forzarla
+- Las transformaciones puras de datos siguen siendo funciones.
+- Los componentes de React siguen siendo funciones.
+- No agregues herencia ni patrones solo para cumplir esta lista: tienen que mejorar el código.
+
+### Componentes y documentación
 - Los componentes de React son funciones cortas sin reglas de negocio. Reciben objetos, llaman a sus métodos y pintan. Se enteran de los cambios con `suscribir()` y `useSyncExternalStore`.
 - `instantanea()` devuelve la misma referencia mientras no haya cambios; si no, React entra en un ciclo infinito.
 - JSDoc breve en cada clase y método público.

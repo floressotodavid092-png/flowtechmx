@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { Almacen } from '../src/nucleo/contratos/Almacen.js';
+import { ErrorNoImplementado } from '../src/nucleo/errores/ErrorNoImplementado.js';
 import { Tema } from '../src/nucleo/servicios/Tema.js';
 
 class AlmacenFalso extends Almacen {
@@ -45,6 +46,23 @@ describe('Tema', () => {
     tema.alternar();
     tema.seguirSistema(true);
     expect(tema.instantanea()).toBe(Tema.CLARO);
+  });
+
+  it('no esconde un almacén al que le falta leer()', () => {
+    class SinLeer extends Almacen {}
+    expect(() => new Tema(new SinLeer())).toThrow(ErrorNoImplementado);
+  });
+
+  it('no esconde un almacén al que le falta guardar(), y aun así avisa el cambio', () => {
+    class SinGuardar extends Almacen {
+      leer() { return null; }
+    }
+    const tema = new Tema(new SinGuardar());
+    const oyente = vi.fn();
+    tema.suscribir(oyente);
+    expect(() => tema.alternar()).toThrow(ErrorNoImplementado);
+    expect(oyente).toHaveBeenCalledOnce();
+    expect(tema.instantanea()).toBe(Tema.OSCURO);
   });
 
   it('funciona aunque el almacén falle', () => {

@@ -7,6 +7,8 @@ export function ChatDePrueba({ conversacion }) {
   const { negocio, mensajes, escribiendo } = useSyncExternalStore(conversacion.suscribir, conversacion.instantanea);
   const lista = useRef(null);
 
+  useEffect(() => () => conversacion.destruir(), [conversacion]);
+
   useEffect(() => {
     lista.current.scrollTop = lista.current.scrollHeight;
   }, [mensajes, escribiendo]);

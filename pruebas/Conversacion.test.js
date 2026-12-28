@@ -62,6 +62,40 @@ describe('Conversacion', () => {
     expect(conversacion.instantanea()).not.toBe(antes);
   });
 
+  it('destruir() cancela la respuesta pendiente y deja de escribir', () => {
+    const oyente = vi.fn();
+    conversacion.preguntar(0);
+    conversacion.suscribir(oyente);
+    conversacion.destruir();
+    expect(conversacion.instantanea().escribiendo).toBe(false);
+    expect(oyente).toHaveBeenCalledOnce();
+    vi.runAllTimers();
+    expect(textos(conversacion)).toHaveLength(2);
+  });
+
+  it('destruir() se puede llamar varias veces', () => {
+    const oyente = vi.fn();
+    conversacion.suscribir(oyente);
+    const antes = conversacion.instantanea();
+    conversacion.destruir();
+    conversacion.destruir();
+    expect(conversacion.instantanea()).toBe(antes);
+    expect(oyente).not.toHaveBeenCalled();
+    conversacion.preguntar(0);
+    conversacion.destruir();
+    expect(() => conversacion.destruir()).not.toThrow();
+  });
+
+  it('se puede volver a usar después de destruir()', () => {
+    conversacion.preguntar(0);
+    conversacion.destruir();
+    conversacion.preguntar(1);
+    expect(conversacion.instantanea().escribiendo).toBe(true);
+    vi.runAllTimers();
+    expect(conversacion.instantanea().escribiendo).toBe(false);
+    expect(textos(conversacion).at(-1)).toBe(negociosDeEjemplo[0].preguntas[1].respuesta);
+  });
+
   it('rechaza lo que no existe', () => {
     expect(() => conversacion.elegirNegocio('Taller')).toThrow(RangeError);
     expect(() => conversacion.preguntar(9)).toThrow(RangeError);
