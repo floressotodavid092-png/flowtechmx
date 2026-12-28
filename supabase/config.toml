@@ -1,0 +1,6 @@
+project_id = "flowtech"
+
+[functions.enviar-solicitud]
+# La clave publishable no es un JWT. La función se protege con origen, límites y Turnstile.
+verify_jwt = false
+entrypoint = "./functions/enviar-solicitud/index.js"

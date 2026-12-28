@@ -1,3 +1,5 @@
+import { AvisoPrivacidad } from './AvisoPrivacidad.js';
+
 /** Solicitud de contacto. Limpia sus datos al crearse y sabe validarse. */
 export class Solicitud {
   static LIMITES = Object.freeze({
@@ -11,21 +13,24 @@ export class Solicitud {
   #tipoNegocio;
   #mensaje;
   #avisoAceptado;
+  #versionAviso;
 
   /**
    * @param {object} [datos]
    * @param {string} [datos.nombre]
-   * @param {string} [datos.whatsapp] 10 dígitos, con o sin +52.
+   * @param {string} [datos.whatsapp] 10 dígitos, con o sin +52 o +521.
    * @param {string} [datos.tipoNegocio]
    * @param {string} [datos.mensaje]
    * @param {boolean} [datos.avisoAceptado] Aviso de privacidad.
+   * @param {string} [datos.versionAviso] Versión del aviso que se mostró.
    */
-  constructor({ nombre, whatsapp, tipoNegocio, mensaje, avisoAceptado } = {}) {
+  constructor({ nombre, whatsapp, tipoNegocio, mensaje, avisoAceptado, versionAviso } = {}) {
     this.#nombre = Solicitud.#limpiar(nombre);
     this.#whatsapp = Solicitud.#normalizarNumero(whatsapp);
     this.#tipoNegocio = Solicitud.#limpiar(tipoNegocio);
     this.#mensaje = Solicitud.#limpiar(mensaje);
     this.#avisoAceptado = avisoAceptado === true;
+    this.#versionAviso = Solicitud.#limpiar(versionAviso);
   }
 
   get nombre() {
@@ -48,6 +53,10 @@ export class Solicitud {
     return this.#avisoAceptado;
   }
 
+  get versionAviso() {
+    return this.#versionAviso;
+  }
+
   /**
    * @returns {Record<string, string>} Un texto por cada campo que falló. Vacío si todo está bien.
    */
@@ -61,6 +70,8 @@ export class Solicitud {
     this.#revisarLargo(errores, 'mensaje', 'Cuéntanos qué necesitas');
     if (!this.#avisoAceptado) {
       errores.avisoAceptado = 'Acepta el aviso de privacidad.';
+    } else if (this.#versionAviso !== AvisoPrivacidad.VERSION) {
+      errores.avisoAceptado = 'El aviso de privacidad cambió. Recarga la página y acéptalo de nuevo.';
     }
     return errores;
   }
@@ -72,7 +83,7 @@ export class Solicitud {
 
   #revisarLargo(errores, campo, peticion) {
     const { minimo, maximo } = Solicitud.LIMITES[campo];
-    const largo = this[campo].length;
+    const largo = [...this[campo]].length; // Cuenta como la base de datos.
     if (largo < minimo || largo > maximo) {
       errores[campo] = `${peticion} (de ${minimo} a ${maximo} caracteres).`;
     }
@@ -84,6 +95,6 @@ export class Solicitud {
 
   static #normalizarNumero(valor) {
     const numero = Solicitud.#limpiar(valor).replace(/[\s().-]/g, '');
-    return numero.replace(/^\+?52(?=\d{10}$)/, '');
+    return numero.replace(/^\+?521?(?=\d{10}$)/, '');
   }
 }

@@ -21,9 +21,9 @@ src/
     modelos/               Solicitud, Servicio, Negocio, Mensaje
     servicios/             Conversacion, Tema, Recorrido
     contratos/             RepositorioSolicitudes, Almacen
-    errores/               ErrorNoImplementado
+    errores/               ErrorNoImplementado, ErrorDeEnvio, ErrorDeConfiguracion
   infraestructura/         Clases que hablan con el exterior
-                           RepositorioSupabase, AlmacenNavegador, ReproductorLottie, Configuracion
+                           RepositorioSupabase, AlmacenNavegador, ReproductorLottie, Configuracion, VerificadorTurnstile
   interfaz/                Componentes de React: solo pintan
     secciones/  componentes/  estilos/
   recursos/animaciones/    Los .json de Lottie
@@ -58,6 +58,14 @@ referencia/                Diseño aprobado en HTML. Solo se consulta, no se edi
 - Los componentes de React son funciones cortas sin reglas de negocio. Reciben objetos, llaman a sus métodos y pintan. Se enteran de los cambios con `suscribir()` y `useSyncExternalStore`.
 - `instantanea()` devuelve la misma referencia mientras no haya cambios; si no, React entra en un ciclo infinito.
 - JSDoc breve en cada clase y método público.
+
+## Base de datos
+- La tabla padre nunca depende de una hija. La hija guarda la llave foránea del padre, con índice.
+- Cada llave foránea declara qué pasa al borrar. Por defecto `ON DELETE RESTRICT`, para no borrar historial por accidente.
+- Cada dato vive en una sola tabla.
+- `solicitudes` es una tabla principal e `intentos_envio` es temporal: no se relacionan.
+- Más adelante existirá `clientes` como padre de `solicitudes`, `cotizaciones` y `citas`. No la crees todavía.
+- Todo cambio va en una migración nueva. Nunca se edita una ya aplicada.
 
 ## Animaciones
 | Archivo | Lugar |

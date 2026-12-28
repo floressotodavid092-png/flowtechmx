@@ -3,11 +3,17 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import lottie from 'lottie-web/build/player/lottie_light';
 import { AlmacenNavegador } from './infraestructura/AlmacenNavegador.js';
+import { CargadorTurnstile } from './infraestructura/CargadorTurnstile.js';
 import { Configuracion } from './infraestructura/Configuracion.js';
 import { ReproductorLottie } from './infraestructura/ReproductorLottie.js';
+import { RepositorioSupabase } from './infraestructura/RepositorioSupabase.js';
+import { VerificadorTurnstile } from './infraestructura/VerificadorTurnstile.js';
+import { ErrorDeConfiguracion } from './nucleo/errores/ErrorDeConfiguracion.js';
+import { AvisoPrivacidad } from './nucleo/modelos/AvisoPrivacidad.js';
 import { negociosDeEjemplo } from './nucleo/modelos/negociosDeEjemplo.js';
 import { serviciosDeFlowtech } from './nucleo/modelos/serviciosDeFlowtech.js';
 import { Conversacion } from './nucleo/servicios/Conversacion.js';
+import { EnvioSolicitud } from './nucleo/servicios/EnvioSolicitud.js';
 import { Recorrido } from './nucleo/servicios/Recorrido.js';
 import { Tema } from './nucleo/servicios/Tema.js';
 import { ContextoReproductor } from './interfaz/componentes/ContextoReproductor.js';
@@ -34,6 +40,22 @@ const reproductor = new ReproductorLottie({
   crearObservador: (alCambiar) => new IntersectionObserver(alCambiar, { threshold: 0.25 }),
 });
 
+// Sin las variables, la página funciona igual y el formulario se muestra como no disponible.
+let contacto = null;
+try {
+  const { url, clave, claveSitio } = configuracion.formulario;
+  const cargador = new CargadorTurnstile(window);
+  const verificador = new VerificadorTurnstile({ claveSitio, cargar: () => cargador.cargar() });
+  const repositorio = new RepositorioSupabase({ url, clave, verificador, pedir: (...args) => window.fetch(...args) });
+  contacto = { envio: new EnvioSolicitud(repositorio), verificador };
+} catch (error) {
+  if (!(error instanceof ErrorDeConfiguracion)) throw error;
+  console.error(error.message);
+}
+if (AvisoPrivacidad.pendientes().length > 0) {
+  console.warn(`NO PUBLICAR: al aviso de privacidad le falta ${AvisoPrivacidad.pendientes().join(', ')}.`);
+}
+
 const recorrido = new Recorrido();
 const raiz = createRoot(document.getElementById('raiz'));
 const pintar = (reproductorListo) => raiz.render(
@@ -45,6 +67,7 @@ const pintar = (reproductorListo) => raiz.render(
         conversacion={conversacion}
         servicios={serviciosDeFlowtech}
         enlaceWhatsapp={configuracion.enlaceWhatsapp}
+        contacto={contacto}
       />
     </ContextoReproductor>
   </StrictMode>,
