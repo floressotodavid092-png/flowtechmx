@@ -26,16 +26,17 @@ describe('función enviar-solicitud', () => {
   let permitido;
   let retoBueno;
   let guardado;
+  let dominio;
   let pedir;
   const llamadas = () => pedir.mock.calls.map(([url]) => url.split('/').at(-1));
   const cuerpoDe = (nombre) => JSON.parse(pedir.mock.calls.find(([url]) => url.endsWith(nombre))[1].body);
   const atender = (opciones) => crearManejador(variables, pedir)(peticion(opciones));
 
   beforeEach(() => {
-    [permitido, retoBueno, guardado] = [true, true, true];
+    [permitido, retoBueno, guardado, dominio] = [true, true, true, 'ejemplo.mx'];
     pedir = vi.fn(async (url) => {
       if (url.endsWith('permitir_intento')) return Response.json(permitido);
-      if (url.endsWith('siteverify')) return Response.json({ success: retoBueno });
+      if (url.endsWith('siteverify')) return Response.json({ success: retoBueno, hostname: dominio });
       return Response.json(guardado);
     });
   });
@@ -96,6 +97,29 @@ describe('función enviar-solicitud', () => {
     retoBueno = false;
     expect((await atender()).status).toBe(403);
     expect(llamadas()).not.toContain('guardar_solicitud');
+  });
+
+  it('solo acepta un reto resuelto en un dominio permitido', async () => {
+    for (const otro of ['otro.mx', 'ejemplo.mx.otro.mx', 'sub.ejemplo.mx', undefined]) {
+      dominio = otro;
+      expect((await atender()).status).toBe(403);
+    }
+    expect(llamadas()).not.toContain('guardar_solicitud');
+    dominio = 'localhost'; // De http://localhost:5173, también permitido.
+    expect((await atender()).status).toBe(201);
+  });
+
+  it('cuenta igual todas las direcciones de un bloque IPv6 /64', async () => {
+    const huella = async (ip) => {
+      pedir.mockClear();
+      await atender({ encabezados: { 'cf-connecting-ip': ip } });
+      return cuerpoDe('permitir_intento').p_huella;
+    };
+    const base = await huella('2001:db8:1:2::1');
+    expect(await huella('2001:0DB8:0001:0002:ffff:eeee:dddd:cccc')).toBe(base);
+    expect(await huella('2001:db8:1:3::1')).not.toBe(base);
+    expect(await huella('::ffff:203.0.113.7')).toBe(await huella('203.0.113.7'));
+    expect(await huella('203.0.113.8')).not.toBe(await huella('203.0.113.7'));
   });
 
   it('avisa cuando se llenó el tope por hora', async () => {

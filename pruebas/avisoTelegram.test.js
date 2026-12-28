@@ -39,7 +39,7 @@ describe('aviso por Telegram', () => {
     telegram = async () => Response.json({ ok: true });
     pedir = vi.fn(async (url, opciones) => {
       if (url.includes('api.telegram.org')) return telegram(url, opciones);
-      if (url.endsWith('siteverify')) return Response.json({ success: true });
+      if (url.endsWith('siteverify')) return Response.json({ success: true, hostname: 'ejemplo.mx' });
       if (url.endsWith('guardar_solicitud')) return Response.json(guardado);
       return Response.json(true);
     });

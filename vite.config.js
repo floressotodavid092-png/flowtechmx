@@ -1,5 +1,6 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { revisarClaves } from './herramientas/revisarClaves.js';
 
 // Permite escribir JSX dentro de archivos .js
 const jsxEnJs = { name: 'jsx-en-js', enforce: 'pre', async transform(codigo, id) {
@@ -9,6 +10,6 @@ const jsxEnJs = { name: 'jsx-en-js', enforce: 'pre', async transform(codigo, id)
 } };
 
 export default defineConfig({
-  plugins: [jsxEnJs, react()],
+  plugins: [revisarClaves(), jsxEnJs, react()],
   optimizeDeps: { rolldownOptions: { moduleTypes: { '.js': 'jsx' } } },
 });

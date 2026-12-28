@@ -11,7 +11,7 @@ export class ConfiguracionFuncion {
    */
   constructor(variables) {
     const origenes = (variables.ORIGENES_PERMITIDOS ?? '')
-      .split(',').map((o) => o.trim().replace(/\/$/, '')).filter(Boolean);
+      .split(',').map((o) => o.trim().replace(/\/$/, '')).filter((o) => URL.canParse(o));
     const valores = {
       SUPABASE_URL: variables.SUPABASE_URL?.trim(),
       SUPABASE_SECRET_KEYS: ConfiguracionFuncion.#claveSecreta(variables.SUPABASE_SECRET_KEYS),
@@ -37,6 +37,7 @@ export class ConfiguracionFuncion {
   get claveTurnstile() { return this.#valores.TURNSTILE_CLAVE_SECRETA; }
   get sal() { return this.#valores.SAL_HUELLA; }
   get origenes() { return this.#valores.ORIGENES_PERMITIDOS; }
+  get dominios() { return this.#valores.ORIGENES_PERMITIDOS.map((o) => new URL(o).hostname); }
 
   /** Supabase entrega las claves secretas como un diccionario en JSON. */
   static #claveSecreta(texto) {

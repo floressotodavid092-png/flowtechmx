@@ -23,12 +23,12 @@ export function crearManejador(variables, pedir) {
     return async () => Response.json({ ok: false }, { status: 503 });
   }
 
-  const { url, claveSecreta, claveTurnstile, sal, origenes, telegram } = configuracion;
+  const { url, claveSecreta, claveTurnstile, sal, origenes, dominios, telegram } = configuracion;
   if (!telegram) console.warn('Sin aviso por Telegram: falta TELEGRAM_TOKEN o TELEGRAM_CHAT_ID.');
   const manejador = new ManejadorSolicitud({
     origenes,
     limitador: new LimitadorIntentos({ url, clave: claveSecreta, sal, pedir }),
-    validador: new ValidadorTurnstile({ clave: claveTurnstile, pedir }),
+    validador: new ValidadorTurnstile({ clave: claveTurnstile, dominios, pedir }),
     repositorio: new RepositorioPostgres({ url, clave: claveSecreta, pedir }),
     notificador: telegram && new NotificadorTelegram({ ...telegram, pedir }),
   });

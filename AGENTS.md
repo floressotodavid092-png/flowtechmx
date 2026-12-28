@@ -7,6 +7,7 @@ Página web de Flowtech, agencia de agentes de IA para WhatsApp en México. Todo
 - Supabase para guardar las solicitudes de contacto.
 - lottie-web, versión ligera: `lottie-web/build/player/lottie_light`. No usa eval, y eso permite una política de contenido estricta.
 - Vitest para las pruebas.
+- `@fontsource-variable/rethink-sans`: la fuente se sirve desde el proyecto, sin Google Fonts.
 - Más adelante habrá una app en React Native. Por eso `src/nucleo` no puede usar React, `window`, `document` ni Vite.
 
 ## Archivos

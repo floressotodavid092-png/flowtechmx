@@ -1,4 +1,5 @@
 import { ErrorDeEnvio } from '../../../src/nucleo/errores/ErrorDeEnvio.js';
+import { bloqueDeIp } from './bloqueDeIp.js';
 
 /** Limita cuántas veces puede intentar una misma IP, sin guardar la IP. */
 export class LimitadorIntentos {
@@ -23,7 +24,7 @@ export class LimitadorIntentos {
     const respuesta = await this.#pedir(`${this.#url}/rest/v1/rpc/permitir_intento`, {
       method: 'POST',
       headers: { apikey: this.#clave, 'content-type': 'application/json' },
-      body: JSON.stringify({ p_huella: await this.#huella(ip) }),
+      body: JSON.stringify({ p_huella: await this.#huella(bloqueDeIp(ip)) }),
     });
     if (!respuesta.ok) throw new ErrorDeEnvio(ErrorDeEnvio.SERVIDOR);
     return (await respuesta.json()) === true;

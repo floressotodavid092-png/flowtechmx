@@ -7,9 +7,17 @@ export class ValidadorTurnstile {
 
   #clave;
   #pedir;
+  #dominios;
 
-  constructor({ clave, pedir }) {
+  /**
+   * @param {object} dependencias
+   * @param {string} dependencias.clave
+   * @param {string[]} dependencias.dominios Dominios donde se permite resolver el reto.
+   * @param {typeof fetch} dependencias.pedir
+   */
+  constructor({ clave, dominios, pedir }) {
     this.#clave = clave;
+    this.#dominios = Object.freeze([...dominios]);
     this.#pedir = pedir;
   }
 
@@ -29,6 +37,7 @@ export class ValidadorTurnstile {
       signal: AbortSignal.timeout(8000),
     });
     if (!respuesta.ok) throw new ErrorDeEnvio(ErrorDeEnvio.SERVIDOR);
-    return (await respuesta.json()).success === true;
+    const { success, hostname } = await respuesta.json();
+    return success === true && this.#dominios.includes(hostname);
   }
 }
