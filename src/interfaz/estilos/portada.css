@@ -1,0 +1,4 @@
+.portada { display: grid; grid-template-columns: 1fr 1.08fr; gap: 32px; align-items: center; padding-block: 28px 88px; }
+.capas { position: relative; }
+.heroe > :first-child { aspect-ratio: 600/570; }
+.heroe .robot { position: absolute; right: 0; top: 3%; width: 36%; aspect-ratio: 682/902; }

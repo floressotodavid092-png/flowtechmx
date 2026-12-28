@@ -38,6 +38,15 @@ describe('Tema', () => {
     expect(new Tema(almacen).instantanea()).toBe(Tema.CLARO);
   });
 
+  it('sigue al sistema solo mientras no haya elección', () => {
+    const tema = new Tema(new AlmacenFalso());
+    tema.seguirSistema(true);
+    expect(tema.instantanea()).toBe(Tema.OSCURO);
+    tema.alternar();
+    tema.seguirSistema(true);
+    expect(tema.instantanea()).toBe(Tema.CLARO);
+  });
+
   it('funciona aunque el almacén falle', () => {
     const tema = new Tema(new AlmacenRoto());
     tema.alternar();

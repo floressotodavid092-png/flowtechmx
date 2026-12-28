@@ -9,6 +9,7 @@ export class Tema {
   #almacen;
   #publicador = new Publicador();
   #modo;
+  #elegido;
 
   /**
    * @param {import('../contratos/Almacen.js').Almacen} almacen
@@ -16,13 +17,27 @@ export class Tema {
    */
   constructor(almacen, prefiereOscuro = false) {
     this.#almacen = almacen;
-    this.#modo = this.#recordado() ?? (prefiereOscuro ? Tema.OSCURO : Tema.CLARO);
+    const recordado = this.#recordado();
+    this.#elegido = recordado !== null;
+    this.#modo = recordado ?? Tema.#segun(prefiereOscuro);
   }
 
   /** Cambia de claro a oscuro y al revés, y recuerda la elección. */
   alternar() {
     this.#modo = this.#modo === Tema.OSCURO ? Tema.CLARO : Tema.OSCURO;
+    this.#elegido = true;
     this.#recordar();
+    this.#publicador.avisar();
+  }
+
+  /**
+   * El sistema cambió de preferencia. Solo se sigue si no se ha elegido un modo.
+   * @param {boolean} prefiereOscuro
+   */
+  seguirSistema(prefiereOscuro) {
+    const modo = Tema.#segun(prefiereOscuro);
+    if (this.#elegido || modo === this.#modo) return;
+    this.#modo = modo;
     this.#publicador.avisar();
   }
 
@@ -31,6 +46,10 @@ export class Tema {
 
   /** Modo actual: `Tema.CLARO` o `Tema.OSCURO`. */
   instantanea = () => this.#modo;
+
+  static #segun(prefiereOscuro) {
+    return prefiereOscuro ? Tema.OSCURO : Tema.CLARO;
+  }
 
   #recordado() {
     try {

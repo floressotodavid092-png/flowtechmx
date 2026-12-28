@@ -1,6 +1,5 @@
 import { useContext, useEffect, useRef } from 'react';
 import { ContextoReproductor } from './ContextoReproductor.js';
-import '../estilos/animacion.css';
 
 /**
  * Pinta una animación Lottie.
@@ -12,12 +11,16 @@ export function Animacion({ datos, etiqueta, clase = '', activa = true, cuadroEn
   const montada = useRef(null);
 
   useEffect(() => {
+    if (!reproductor) return undefined; // Todavía no carga la fuente.
     montada.current = reproductor.montar(caja.current, structuredClone(datos), { activa: false, cuadroEnCalma });
-    return () => montada.current.destruir();
+    return () => {
+      montada.current.destruir();
+      montada.current = null;
+    };
   }, [reproductor, datos, cuadroEnCalma]);
 
   useEffect(() => {
-    montada.current.activar(activa);
+    montada.current?.activar(activa);
   }, [activa, reproductor, datos, cuadroEnCalma]);
 
   const accesibilidad = etiqueta ? { role: 'img', 'aria-label': etiqueta } : { 'aria-hidden': true };

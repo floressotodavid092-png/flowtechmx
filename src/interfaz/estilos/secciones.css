@@ -1,0 +1,33 @@
+/* Monitoreo */
+.cian .animacion { aspect-ratio: 620/460; }
+
+/* Servicios */
+.mosaico { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 16px; margin-top: 44px; }
+.mosaico article { background: var(--panel); border-radius: 28px; padding: 30px; }
+.mosaico p { color: var(--suave); margin-top: 8px; }
+.mosaico .principal { grid-row: span 2; background: var(--cian); color: var(--negro); padding: 36px; }
+.principal h3 { font-size: 34px; line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+.mosaico .principal p { color: var(--negro); font-size: 18px; }
+.principal ul { margin-top: 26px; padding: 0; list-style: none; font-weight: 600; }
+.principal li { padding: 11px 0; border-top: 1.5px solid #0b0d0e40; }
+
+/* Forma de trabajo */
+.etapas { list-style: none; padding: 0; position: relative; }
+.etapas li { position: relative; padding: 0 0 30px 44px; }
+.etapas li::before { content: ''; position: absolute; left: 0; top: 4px; width: 20px; height: 20px; border-radius: 50%; background: var(--cian); }
+.etapas li:not(:last-child)::after { content: ''; position: absolute; left: 8.5px; top: 30px; bottom: 2px; width: 3px; background: var(--linea); }
+.etapas p { color: var(--suave); }
+
+/* Dudas */
+details { border-bottom: 2px solid var(--linea); padding: 20px 0; }
+summary { font-size: 20px; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: '+'; font-size: 28px; line-height: 1; font-weight: 500; }
+[open] > summary::after { content: '–'; }
+details p { color: var(--suave); margin-top: 10px; }
+
+/* Contacto y pie */
+.cierre .ancho { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 20px; }
+.cierre h2 { font-size: clamp(38px, 5.4vw, 70px); max-width: 780px; }
+footer { background: var(--negro); color: #fff; padding: 36px 0; }
+footer .ancho { display: flex; flex-wrap: wrap; gap: 10px 32px; justify-content: space-between; }

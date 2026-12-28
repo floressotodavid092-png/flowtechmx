@@ -1,0 +1,11 @@
+/* El orden importa: es el mismo de referencia/css/estilos.css */
+@import './colores.css';
+@import './tipografia.css';
+@import './base.css';
+@import './barra.css';
+@import './animacion.css';
+@import './portada.css';
+@import './recorrido.css';
+@import './chat.css';
+@import './secciones.css';
+@import './adaptable.css';

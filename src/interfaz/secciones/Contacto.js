@@ -1,0 +1,12 @@
+export function Contacto({ enlaceWhatsapp }) {
+  return (
+    <section className="cian cierre" id="contacto">
+      <div className="ancho">
+        <h2>Cuéntanos qué quieres dejar de hacer a mano</h2>
+        <p className="botones">
+          <a className="boton negro" href={enlaceWhatsapp ?? 'https://www.instagram.com/flowtech.mx'}>Escríbenos</a>
+        </p>
+      </div>
+    </section>
+  );
+}
