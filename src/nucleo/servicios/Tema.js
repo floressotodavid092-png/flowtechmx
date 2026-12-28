@@ -1,0 +1,51 @@
+import { Publicador } from './Publicador.js';
+
+/** Modo claro u oscuro de la página. */
+export class Tema {
+  static CLARO = 'claro';
+  static OSCURO = 'oscuro';
+  static #CLAVE = 'tema';
+
+  #almacen;
+  #publicador = new Publicador();
+  #modo;
+
+  /**
+   * @param {import('../contratos/Almacen.js').Almacen} almacen
+   * @param {boolean} [prefiereOscuro] Preferencia del sistema, si no hay una elección guardada.
+   */
+  constructor(almacen, prefiereOscuro = false) {
+    this.#almacen = almacen;
+    this.#modo = this.#recordado() ?? (prefiereOscuro ? Tema.OSCURO : Tema.CLARO);
+  }
+
+  /** Cambia de claro a oscuro y al revés, y recuerda la elección. */
+  alternar() {
+    this.#modo = this.#modo === Tema.OSCURO ? Tema.CLARO : Tema.OSCURO;
+    this.#recordar();
+    this.#publicador.avisar();
+  }
+
+  /** Suscribe a los cambios. Regresa la función para cancelar. */
+  suscribir = (oyente) => this.#publicador.suscribir(oyente);
+
+  /** Modo actual: `Tema.CLARO` o `Tema.OSCURO`. */
+  instantanea = () => this.#modo;
+
+  #recordado() {
+    try {
+      const valor = this.#almacen.leer(Tema.#CLAVE);
+      return valor === Tema.CLARO || valor === Tema.OSCURO ? valor : null;
+    } catch {
+      return null; // Sin almacenamiento disponible se usa la preferencia del sistema.
+    }
+  }
+
+  #recordar() {
+    try {
+      this.#almacen.guardar(Tema.#CLAVE, this.#modo);
+    } catch {
+      // El tema cambia aunque no se pueda recordar.
+    }
+  }
+}
