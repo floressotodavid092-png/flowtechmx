@@ -3,6 +3,7 @@ import { ErrorDeConfiguracion } from '../../../src/nucleo/errores/ErrorDeConfigu
 /** Secretos y variables que la función necesita. Falla si falta cualquiera. */
 export class ConfiguracionFuncion {
   #valores;
+  #telegram;
 
   /**
    * @param {Record<string, string | undefined>} variables
@@ -21,7 +22,15 @@ export class ConfiguracionFuncion {
     const faltantes = Object.keys(valores).filter((nombre) => !valores[nombre]);
     if (faltantes.length > 0) throw new ErrorDeConfiguracion(faltantes);
     this.#valores = valores;
+
+    // Opcionales: sin ellos se guarda igual, solo que no llega el aviso.
+    const token = variables.TELEGRAM_TOKEN?.trim();
+    const chatId = variables.TELEGRAM_CHAT_ID?.trim();
+    this.#telegram = token && chatId ? Object.freeze({ token, chatId }) : null;
   }
+
+  /** `{ token, chatId }`, o `null` si no están los dos. */
+  get telegram() { return this.#telegram; }
 
   get url() { return this.#valores.SUPABASE_URL; }
   get claveSecreta() { return this.#valores.SUPABASE_SECRET_KEYS; }

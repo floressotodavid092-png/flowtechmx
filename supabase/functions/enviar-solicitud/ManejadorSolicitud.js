@@ -1,3 +1,4 @@
+import { ErrorDeNotificacion } from '../../../src/nucleo/errores/ErrorDeNotificacion.js';
 import { ErrorDeEnvio } from '../../../src/nucleo/errores/ErrorDeEnvio.js';
 import { Solicitud } from '../../../src/nucleo/modelos/Solicitud.js';
 
@@ -15,12 +16,19 @@ export class ManejadorSolicitud {
   #limitador;
   #validador;
   #repositorio;
+  #notificador;
 
-  constructor({ origenes, limitador, validador, repositorio }) {
+  /**
+   * @param {object} dependencias
+   * @param {import('../../../src/nucleo/contratos/Notificador.js').Notificador | null} [dependencias.notificador]
+   *   `null` si no hay a quién avisar.
+   */
+  constructor({ origenes, limitador, validador, repositorio, notificador = null }) {
     this.#origenes = origenes;
     this.#limitador = limitador;
     this.#validador = validador;
     this.#repositorio = repositorio;
+    this.#notificador = notificador;
   }
 
   /**
@@ -63,6 +71,17 @@ export class ManejadorSolicitud {
     if (!(await this.#validador.esValido(datos.comprobante, ip))) throw new ErrorDeEnvio(ErrorDeEnvio.VERIFICACION);
 
     await this.#repositorio.guardar(solicitud);
+    await this.#avisar(solicitud);
+  }
+
+  /** La solicitud ya está guardada: un fallo aquí se registra, pero no la echa abajo. */
+  async #avisar(solicitud) {
+    try {
+      await this.#notificador?.avisar(solicitud);
+    } catch (error) {
+      // De un error desconocido solo se registra el tipo: su texto podría traer datos.
+      console.error(error instanceof ErrorDeNotificacion ? error.message : `No se pudo avisar: ${error?.name}.`);
+    }
   }
 
   /** Lee el cuerpo sin aceptar más del tamaño máximo. */

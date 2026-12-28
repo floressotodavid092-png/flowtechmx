@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { Almacen } from '../src/nucleo/contratos/Almacen.js';
+import { Notificador } from '../src/nucleo/contratos/Notificador.js';
 import { RepositorioSolicitudes } from '../src/nucleo/contratos/RepositorioSolicitudes.js';
 import { ErrorNoImplementado } from '../src/nucleo/errores/ErrorNoImplementado.js';
 
@@ -25,5 +26,13 @@ describe('RepositorioSolicitudes', () => {
     class Incompleto extends RepositorioSolicitudes {}
     await expect(new Incompleto().guardar({})).rejects.toThrow(ErrorNoImplementado);
     await expect(new Incompleto().guardar({})).rejects.toThrow('A la clase Incompleto le falta implementar guardar().');
+  });
+});
+
+describe('Notificador', () => {
+  it('no se puede crear directamente y exige avisar()', async () => {
+    expect(() => new Notificador()).toThrow(TypeError);
+    class Incompleto extends Notificador {}
+    await expect(new Incompleto().avisar({})).rejects.toThrow(ErrorNoImplementado);
   });
 });

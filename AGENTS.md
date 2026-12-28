@@ -20,8 +20,8 @@ src/
   nucleo/                  Clases puras, reutilizables en React Native
     modelos/               Solicitud, Servicio, Negocio, Mensaje
     servicios/             Conversacion, Tema, Recorrido
-    contratos/             RepositorioSolicitudes, Almacen
-    errores/               ErrorNoImplementado, ErrorDeEnvio, ErrorDeConfiguracion
+    contratos/             RepositorioSolicitudes, Almacen, Notificador
+    errores/               ErrorNoImplementado, ErrorDeEnvio, ErrorDeConfiguracion, ErrorDeNotificacion
   infraestructura/         Clases que hablan con el exterior
                            RepositorioSupabase, AlmacenNavegador, ReproductorLottie, Configuracion, VerificadorTurnstile
   interfaz/                Componentes de React: solo pintan

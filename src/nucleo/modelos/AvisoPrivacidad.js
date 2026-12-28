@@ -3,7 +3,7 @@
  * Cambia `VERSION` cada vez que cambie el texto del aviso.
  */
 export class AvisoPrivacidad {
-  static VERSION = 'borrador-2026-12-28';
+  static VERSION = 'borrador-2026-12-28-telegram';
 
   // PENDIENTE: llenar antes de publicar. `null` significa que falta.
   static RESPONSABLE = null;
