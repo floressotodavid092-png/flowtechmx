@@ -1,6 +1,6 @@
 import { FormularioContacto } from '../componentes/FormularioContacto.js';
 
-export function Contacto({ enlaceWhatsapp, contacto }) {
+export function Contacto({ enlaceWhatsapp, contacto, conFormulario }) {
   return (
     <section className="cian cierre" id="contacto">
       <div className="ancho">
@@ -8,7 +8,7 @@ export function Contacto({ enlaceWhatsapp, contacto }) {
         <p className="botones">
           <a className="boton negro" href={enlaceWhatsapp ?? 'https://www.instagram.com/flowtech.mx'}>Escríbenos</a>
         </p>
-        <FormularioContacto contacto={contacto} />
+        {conFormulario && <FormularioContacto contacto={contacto} />}
       </div>
     </section>
   );

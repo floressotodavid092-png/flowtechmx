@@ -1,9 +1,6 @@
 import { useRef, useSyncExternalStore } from 'react';
-import anuncio from '../../recursos/animaciones/anuncio.json';
-import chat from '../../recursos/animaciones/chat.json';
-import cita from '../../recursos/animaciones/cita.json';
-import habla from '../../recursos/animaciones/habla.json';
 import { Animacion } from '../componentes/Animacion.js';
+import { anuncio, chat, cita, habla } from '../componentes/animacionesDiferidas.js';
 
 const PANTALLAS = [
   {
@@ -58,7 +55,7 @@ export function RecorridoGuiado({ recorrido }) {
       <div className="ancho">
         <h2>Del anuncio a la cita en tres pasos</h2>
         <div className="recorrido" role="group" aria-label="Cómo funciona">
-          <div className="pistas" tabIndex={0} ref={pistas} onScroll={alDesplazar}>
+          <div className="pistas" role="region" aria-label="Pantallas del recorrido" tabIndex={0} ref={pistas} onScroll={alDesplazar}>
             {PANTALLAS.map(({ titulo, texto, dibujo }) => (
               <article key={titulo}>
                 {dibujo}

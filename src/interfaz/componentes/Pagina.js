@@ -10,7 +10,7 @@ import { RecorridoGuiado } from '../secciones/RecorridoGuiado.js';
 import { Servicios } from '../secciones/Servicios.js';
 
 /** Ordena las secciones y les reparte los objetos que usan. */
-export function Pagina({ tema, recorrido, conversacion, servicios, enlaceWhatsapp, contacto }) {
+export function Pagina({ tema, recorrido, conversacion, servicios, enlaceWhatsapp, contacto, conFormulario }) {
   return (
     <>
       <Barra tema={tema} />
@@ -22,7 +22,7 @@ export function Pagina({ tema, recorrido, conversacion, servicios, enlaceWhatsap
         <Servicios servicios={servicios} />
         <FormaDeTrabajo />
         <Dudas />
-        <Contacto enlaceWhatsapp={enlaceWhatsapp} contacto={contacto} />
+        <Contacto enlaceWhatsapp={enlaceWhatsapp} contacto={contacto} conFormulario={conFormulario} />
       </main>
       <PieDePagina />
     </>

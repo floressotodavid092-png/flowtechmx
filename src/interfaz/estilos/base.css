@@ -2,8 +2,9 @@
 html { scroll-behavior: smooth; scroll-padding-top: 84px; }
 body { overflow-x: clip; }
 a { color: inherit; }
-:focus-visible { outline: 3px solid var(--cian); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; }
 .cian :focus-visible { outline-color: var(--negro); }
+footer :focus-visible { outline-color: var(--cian); }
 
 .grande { font-size: 20px; line-height: 1.45; color: var(--suave); margin-top: 20px; max-width: 500px; }
 .ancho, .portada, .barra { width: min(1180px, 100% - 40px); margin-inline: auto; }

@@ -57,6 +57,26 @@ describe('ReproductorLottie', () => {
     expect(animacion.goToAndStop).toHaveBeenLastCalledWith(0, true);
   });
 
+  it('avisa una sola vez cuando el elemento está por verse, y se puede cancelar', () => {
+    let entrar;
+    const cercania = { observe: vi.fn(), disconnect: vi.fn() };
+    const conCercania = new ReproductorLottie({
+      crearObservadorDeCercania: (alCambiar) => {
+        entrar = (isIntersecting) => alCambiar([{ isIntersecting }]);
+        return cercania;
+      },
+    });
+    const alCercano = vi.fn();
+    const cancelar = conCercania.alAcercarse({}, alCercano);
+    entrar(false);
+    expect(alCercano).not.toHaveBeenCalled();
+    entrar(true);
+    entrar(true);
+    expect(alCercano).toHaveBeenCalledOnce();
+    cancelar();
+    expect(cercania.disconnect).toHaveBeenCalled();
+  });
+
   it('al destruir libera todo, una sola vez', () => {
     const montada = reproductor.montar({}, {});
     expect(reproductor.vivas).toBe(1);

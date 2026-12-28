@@ -1,9 +1,9 @@
 .formulario { flex-basis: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; margin-top: 28px; padding: 28px; border-radius: 28px; background: var(--fondo); color: var(--texto); }
 p.formulario { display: block; font-weight: 600; }
-.cian .formulario :focus-visible { outline-color: var(--cian); }
+.cian .formulario :focus-visible { outline-color: var(--foco); }
 .ancho-completo { grid-column: 1 / -1; }
 .campo { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
-.campo input:not([type=checkbox]), .campo textarea { width: 100%; font: inherit; font-weight: 400; color: var(--texto); background: var(--panel); border: 2px solid var(--linea); border-radius: 12px; padding: 12px 14px; }
+.campo input:not([type=checkbox]), .campo textarea { width: 100%; font: inherit; font-weight: 400; color: var(--texto); background: var(--panel); border: 2px solid var(--control); border-radius: 12px; padding: 12px 14px; }
 .campo textarea { resize: vertical; }
 .campo [aria-invalid=true] { border-color: currentColor; }
 .casilla { display: flex; align-items: center; gap: 10px; min-height: 44px; }

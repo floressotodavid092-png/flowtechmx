@@ -1,7 +1,6 @@
 import { StrictMode } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
-import lottie from 'lottie-web/build/player/lottie_light';
 import { AlmacenNavegador } from './infraestructura/AlmacenNavegador.js';
 import { CargadorTurnstile } from './infraestructura/CargadorTurnstile.js';
 import { Configuracion } from './infraestructura/Configuracion.js';
@@ -34,12 +33,8 @@ pintarTema();
 const conversacion = new Conversacion(negociosDeEjemplo);
 conversacion.mostrarEjemplo();
 
-const reproductor = new ReproductorLottie({
-  lottie,
-  calma: window.matchMedia('(prefers-reduced-motion: reduce)'),
-  crearObservador: (alCambiar) => new IntersectionObserver(alCambiar, { threshold: 0.25 }),
-});
-
+// En la versión compilada no se piden datos mientras el aviso no diga quién responde por ellos.
+const conFormulario = AvisoPrivacidad.permiteFormulario(import.meta.env.DEV);
 // Sin las variables, la página funciona igual y el formulario se muestra como no disponible.
 let contacto = null;
 try {
@@ -53,7 +48,7 @@ try {
   console.error(error.message);
 }
 if (AvisoPrivacidad.pendientes().length > 0) {
-  console.warn(`NO PUBLICAR: al aviso de privacidad le falta ${AvisoPrivacidad.pendientes().join(', ')}.`);
+  console.warn(`Al aviso de privacidad le falta: ${AvisoPrivacidad.pendientes().join(', ')}.`);
 }
 
 const recorrido = new Recorrido();
@@ -68,6 +63,7 @@ const pintar = (reproductorListo) => raiz.render(
         servicios={serviciosDeFlowtech}
         enlaceWhatsapp={configuracion.enlaceWhatsapp}
         contacto={contacto}
+        conFormulario={conFormulario}
       />
     </ContextoReproductor>
   </StrictMode>,
@@ -81,9 +77,18 @@ const fuenteLista = new Promise((resolver) => {
   setTimeout(resolver, 3000); // Si la fuente tarda, las animaciones salen de todos modos.
 });
 
-// El texto aparece de inmediato; las animaciones, cuando la fuente está lista.
+// El texto aparece de inmediato. Las animaciones, cuando están la fuente y su librería,
+// que se descarga aparte para que la página abra antes.
 flushSync(() => pintar(null));
-fuenteLista.then(() => pintar(reproductor));
+Promise.all([import('lottie-web/build/player/lottie_light'), fuenteLista]).then(
+  ([{ default: lottie }]) => pintar(new ReproductorLottie({
+    lottie,
+    calma: window.matchMedia('(prefers-reduced-motion: reduce)'),
+    crearObservador: (alCambiar) => new IntersectionObserver(alCambiar, { threshold: 0.25 }),
+    crearObservadorDeCercania: (alCambiar) => new IntersectionObserver(alCambiar, { rootMargin: '600px' }),
+  })),
+  () => console.error('No se pudieron descargar las animaciones.'),
+);
 
 // El contenido no existe al cargar, así que los enlaces con # se atienden aquí.
 if (window.location.hash) document.getElementById(window.location.hash.slice(1))?.scrollIntoView();

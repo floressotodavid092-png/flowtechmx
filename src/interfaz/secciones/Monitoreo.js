@@ -1,5 +1,5 @@
-import aviso from '../../recursos/animaciones/aviso.json';
 import { Animacion } from '../componentes/Animacion.js';
+import { aviso } from '../componentes/animacionesDiferidas.js';
 
 export function Monitoreo() {
   return (

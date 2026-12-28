@@ -7,6 +7,12 @@
   .heroe { width: 100%; max-width: 560px; margin: auto; }
 }
 
+/* En pantallas angostas los puntos van en su propio renglón, para que no se aplasten */
+@media (max-width: 480px) {
+  .mandos { flex-wrap: wrap; }
+  .puntos { order: -1; flex-basis: 100%; justify-content: center; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html, .pistas { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }

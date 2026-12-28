@@ -1,7 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react';
 import { Mensaje } from '../../nucleo/modelos/Mensaje.js';
-import habla from '../../recursos/animaciones/habla.json';
 import { Animacion } from '../componentes/Animacion.js';
+import { habla } from '../componentes/animacionesDiferidas.js';
 
 export function ChatDePrueba({ conversacion }) {
   const { negocio, mensajes, escribiendo } = useSyncExternalStore(conversacion.suscribir, conversacion.instantanea);

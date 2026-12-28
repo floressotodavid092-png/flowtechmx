@@ -1,0 +1,6 @@
+// Cloudflare publica la carpeta dist/ como sitio estático. `name` debe coincidir con el del panel.
+{
+  "name": "flowtech",
+  "compatibility_date": "2026-12-28",
+  "assets": { "directory": "./dist" }
+}
