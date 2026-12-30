@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cupones de la semana</title>
+<meta name="claude:search" content="Página de cupones de descuento para usar en Mercado Libre México, en español. Se filtran por tecnología, belleza, mascotas y hogar; cada boleto dice el descuento, la compra mínima, el tope y cuándo vence, con botones para activarlo y copiarlo. Se ve como cartulinas fosforescentes de tianguis, en rosa y amarillo. También: cuponera, vales, promociones.">
+<meta name="description" content="Cupones vigentes de tecnología, belleza, mascotas y hogar, y ofertas con envío gratis.">
+<meta property="og:title" content="Cupones para gastar menos esta semana">
+<meta property="og:description" content="Cupones vigentes y ofertas con envío gratis. Elige, activa y ahorra.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rubik:wght@400;500;700&display=swap">
+<style>
+/* Cartulina fosforescente de tianguis: rosa domina, amarillo apoya, negro de plumón */
+:root{--rosa:#ff3d8b;--sol:#ffe83b;--ink:#1b0a14;--papel:#fff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:light;background:var(--rosa);color:var(--ink);font:16px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.d{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.02;margin:0}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+a,button{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding-block:clamp(26px,5vw,56px) 26px}
+header .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;align-items:center}
+h1{font-size:clamp(38px,6.4vw,68px)}
+header p{font-size:18px;max-width:34ch;margin:14px 0 0;font-weight:500}
+.star{position:relative;aspect-ratio:1.25;display:grid;place-items:center;text-align:center;max-width:440px;width:100%;justify-self:center}
+.star svg{position:absolute;inset:0;width:100%;height:100%}
+.star div{position:relative;transform:rotate(-5deg)}
+.star .d{font-size:clamp(46px,8vw,84px)}
+.star b{display:block;font-size:clamp(15px,2vw,19px)}
+@media(max-width:620px){header .w{grid-template-columns:1fr}.star{max-width:300px}}
+</style>
+<header><div class="w">
+  <div>
+    <h1>Cupones para gastar menos esta semana</h1>
+    <p>Elige el tuyo, actívalo en tu cuenta de Mercado Libre y compra con el descuento puesto.</p>
+  </div>
+  <div class="star">
+    <svg viewBox="0 0 500 400" preserveAspectRatio="none" aria-hidden="true">
+      <polygon fill="#1b0a14" points="258,14 300,72 372,34 384,104 474,96 436,164 496,214 424,246 454,324 366,308 340,392 270,336 206,396 176,320 84,350 100,268 10,250 72,190 14,118 108,118 112,38 196,78"/>
+      <polygon fill="#ffe83b" points="250,8 292,66 364,28 376,98 466,90 428,158 488,208 416,240 446,318 358,302 332,386 262,330 198,390 168,314 76,344 92,262 2,244 64,184 6,112 100,112 104,32 188,72"/>
+    </svg>
+    <div><b id="hs">Anker</b><span class="d" id="hd">$150</span><b id="hm">en compras desde $349</b></div>
+  </div>
+</div></header>
+
+<style>
+nav{background:var(--ink);position:sticky;top:0;z-index:2}
+nav .w{display:flex;gap:8px;overflow-x:auto;padding-block:10px}
+nav button{flex:none;min-height:44px;padding:0 18px;border:2px solid #fff;border-radius:6px;background:none;color:#fff;font-weight:700;cursor:pointer}
+nav button[aria-pressed=true]{background:var(--sol);border-color:var(--sol);color:var(--ink)}
+main{padding-block:28px 48px}
+#n{font-weight:700;margin:0 0 16px}
+#g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:20px;list-style:none;margin:0;padding:0}
+#g li{background:var(--papel);border-radius:10px;display:flex;flex-direction:column;position:relative;box-shadow:5px 6px 0 var(--ink)}
+.top{background:var(--sol);border-radius:10px 10px 0 0;padding:16px 18px 18px}
+.top .d{font-size:46px}
+.top h2{font-size:23px;margin-top:4px}
+.mid{border-top:3px dashed var(--ink);padding:16px 18px 18px;display:grid;gap:12px;flex:1;align-content:space-between;position:relative}
+.mid::before,.mid::after{content:"";position:absolute;top:-12px;width:22px;height:22px;border-radius:50%;background:var(--rosa)}
+.mid::before{left:-11px}.mid::after{right:-11px;box-shadow:inset -5px 0 0 -1px var(--ink)}
+dl{margin:0;display:grid;gap:4px}
+dl div{display:flex;justify-content:space-between;gap:12px}
+dt{color:#5b4552}dd{margin:0;font-weight:700;text-align:right}
+.hoy dd{color:#b3003f}
+.act{display:grid;grid-template-columns:1fr auto;gap:8px}
+.act a,.act button{min-height:46px;border-radius:6px;display:grid;place-items:center;font-weight:700;cursor:pointer;padding:0 16px;text-decoration:none}
+.act a{background:var(--ink);color:#fff}
+.act button{background:#fff;border:2px solid var(--ink)}
+.act a:hover{background:#4a1734}.act button:hover{background:var(--sol)}
+</style>
+<nav aria-label="Categorías"><div class="w" id="f"></div></nav>
+<main><div class="w">
+  <p id="n" aria-live="polite"></p>
+  <ul id="g"></ul>
+</div></main>
+
+<style>
+.of{background:#fff;padding-block:36px 44px}
+.of h2{font-size:34px;margin-bottom:16px}
+.of ul{list-style:none;margin:0;padding:0;border-top:4px solid var(--ink)}
+.of li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 20px;align-items:center;padding:14px 0;border-bottom:2px solid var(--ink)}
+.of strong{display:block;font-size:19px;line-height:1.25}.of .d{font-size:32px}
+.of a{background:var(--rosa);color:var(--ink);font-weight:700;text-decoration:none;min-height:46px;padding:0 20px;border-radius:6px;display:grid;place-items:center}
+.of a:hover{background:var(--sol)}
+.of small{font-size:14px;color:#5b4552}
+@media(max-width:560px){.of li{grid-template-columns:minmax(0,1fr) auto}.of li div{grid-column:1/-1}}
+</style>
+<section class="of"><div class="w">
+  <h2>Ofertas con envío gratis</h2>
+  <ul>
+    <li><div><strong>Power bank Anker 20,000 mAh, 30W</strong><small>4.9 de calificación, tienda oficial. Revisa si te aplica un cupón de Anker</small></div><span class="d">$649</span><a href="https://meli.la/25QGVcb" target="_blank" rel="noopener sponsored">Ver oferta</a></li>
+    <li><div><strong>Kit corporal CeraVe, 2 piezas</strong><small>4.9 de calificación, tienda oficial</small></div><span class="d">$663.95</span><a href="https://meli.la/2qTVWJj" target="_blank" rel="noopener sponsored">Ver oferta</a></li>
+    <li><div><strong>Cama grande lavable para perro o gato</strong><small>4.8 de calificación, tienda oficial</small></div><span class="d">$341</span><a href="https://meli.la/1JEsRuE" target="_blank" rel="noopener sponsored">Ver oferta</a></li>
+  </ul>
+  <p><small>Precios vistos el 30 de diciembre de 2026; pueden cambiar.</small></p>
+</div></section>
+
+<style>
+.how{background:var(--sol);padding-block:36px 40px}
+.how h2{font-size:34px;margin-bottom:18px}
+.how ol{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:22px}
+.how li{border-top:4px solid var(--ink);padding-top:12px}
+.how strong{display:block;font-size:19px}
+footer{background:var(--ink);color:#fff;padding-block:28px 36px;font-size:15px}
+footer p{max-width:70ch;margin:0 0 10px}
+footer a{color:var(--sol);font-weight:700}
+</style>
+<section class="how"><div class="w">
+  <h2>Cómo usarlos</h2>
+  <ol>
+    <li><strong>Toca Activar</strong>Se abre la sección Cupones de Mercado Libre. Inicia sesión con tu cuenta.</li>
+    <li><strong>Busca el cupón</strong>Encuéntralo por marca o descuento y presiona Aplicar. Algunos ya salen activados.</li>
+    <li><strong>Revisa antes de pagar</strong>Confirma que el descuento aparezca en el total y que el envío sea gratis o te convenga.</li>
+  </ol>
+</div></section>
+<footer><div class="w">
+  <p>Cupones vistos el 30 de diciembre de 2026. Mercado Libre decide a qué cuentas se los da: pueden variar, aplicar solo a productos seleccionados o agotarse antes de su fecha.</p>
+  <p>Página independiente de recomendaciones, no es de Mercado Libre. Las ofertas de esta página y de nuestros canales llevan enlaces de afiliado: podemos ganar una comisión, sin costo extra para ti.</p>
+  <p><a href="https://t.me/tecn0OfertasMX">Tech al Mejor Precio en Telegram</a></p>
+</div></footer>
+
+<script>
+{
+/* Para agregar un cupón: copia una línea. codigo es opcional; si lo pones, el botón copia el código. v = último día (AAAA-MM-DD) */
+const C=[
+{c:'Tecnología',s:'Anker',d:'$150',m:'$349',t:'$150',v:'2027-01-05'},
+{c:'Tecnología',s:'Anker',d:'$250',m:'$699',t:'$250',v:'2027-01-03'},
+{c:'Tecnología',s:'Anker',d:'$350',m:'$799',t:'$350',v:'2026-12-31'},
+{c:'Tecnología',s:'Anker',d:'$50',m:'$198',t:'$50',v:'2027-01-10'},
+{c:'Tecnología',s:'HP',d:'$300',m:'$1,300',t:'$300',v:'2026-12-31'},
+{c:'Tecnología',s:'HP',d:'$500',m:'$3,000',t:'$500',v:'2026-12-31'},
+{c:'Tecnología',s:'Lenovo',d:'$800',m:'$7,000',t:'$800',v:'2027-01-06'},
+{c:'Tecnología',s:'Xiaomi, tienda oficial',d:'$200',m:'$4,000',t:'$200',v:'2027-01-28'},
+{c:'Tecnología',s:'70mai',d:'$200',m:'$2,000',t:'$200',v:'2027-01-27'},
+{c:'Tecnología',s:'Televisores Panasonic',d:'5%',m:'$5,260',t:'$600',v:'2027-01-08'},
+{c:'Belleza',s:'Avène y Darrow',d:'10%',m:'$199',t:'$500',v:'2027-01-31'},
+{c:'Belleza',s:'Todo para tu piel',d:'10%',m:'$300',t:'$600',v:'2027-01-03'},
+{c:'Belleza',s:'Cetaphil y Benzac',d:'10%',m:'$99',t:'$1,000',v:'2026-12-31'},
+{c:'Belleza',s:'ISDIN',d:'5%',m:'$299',t:'$500',v:'2026-12-31'},
+{c:'Mascotas',s:'Arenas Miau Miau',d:'7%',m:'$250',t:'$30',v:'2026-12-31'},
+{c:'Hogar y juguetes',s:'Juguetes para Reyes',d:'5%',m:'$299',t:'$2,500',v:'2027-01-03'},
+{c:'Hogar y juguetes',s:'Gaabor, cocina',d:'$40',m:'$569',t:'$40',v:'2026-12-31'}
+];
+const URL_C='https://www.mercadolibre.com.mx/cupones',$=i=>document.getElementById(i);
+const now=new Date(),hoy=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const dia=s=>{const[a,b,c]=s.split('-');return new Date(a,b-1,c)};
+const left=s=>Math.round((dia(s)-hoy)/864e5);
+const vence=s=>{const n=left(s);return n===0?'Hoy':n===1?'Mañana':dia(s).toLocaleDateString('es-MX',{day:'numeric',month:'long'})};
+const V=C.filter(x=>left(x.v)>=0),cats=['Todos',...new Set(V.map(x=>x.c))];
+let cat='Todos';
+const h=V[0];
+if(h){$('hs').textContent=h.s;$('hd').textContent=h.d;$('hm').textContent='en compras desde '+h.m}
+const draw=()=>{
+  $('f').innerHTML=cats.map(k=>`<button type="button" data-k="${k}" aria-pressed="${k===cat}">${k}</button>`).join('');
+  const L=V.filter(x=>cat==='Todos'||x.c===cat);
+  $('n').textContent=L.length?`${L.length} ${L.length===1?'cupón vigente':'cupones vigentes'}`:'Por ahora no hay cupones vigentes. Vuelve pronto.';
+  $('g').innerHTML=L.map(x=>`<li><div class="top"><div class="d">${x.d}</div><h2>${x.s}</h2></div><div class="mid"><dl><div><dt>Compra mínima</dt><dd>${x.m}</dd></div><div><dt>Descuento máximo</dt><dd>${x.t}</dd></div><div class="${left(x.v)<2?'hoy':''}"><dt>Vence</dt><dd>${vence(x.v)}</dd></div></dl><div class="act"><a href="${URL_C}" target="_blank" rel="noopener">Activar</a><button type="button" data-i="${V.indexOf(x)}">${x.codigo?'Copiar código':'Copiar'}</button></div></div></li>`).join('');
+};
+$('f').onclick=e=>{const b=e.target.closest('button');if(b){cat=b.dataset.k;draw();[...$('f').children].find(k=>k.dataset.k===cat)?.focus()}};
+$('g').onclick=async e=>{const b=e.target.closest('button');if(!b)return;const x=V[b.dataset.i],o=b.textContent;
+  const txt=x.codigo||`Cupón de ${x.d} en ${x.s}. Compra mínima ${x.m}, vence ${vence(x.v).toLowerCase()}. Actívalo aquí: ${URL_C}`;
+  try{await navigator.clipboard.writeText(txt);b.textContent='¡Copiado!'}catch{b.textContent='No se pudo'}
+  setTimeout(()=>b.textContent=o,1600)};
+draw();
+}
+</script>
+</body>
+</html>
